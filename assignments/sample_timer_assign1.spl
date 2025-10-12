@@ -1,0 +1,6 @@
+print "TIMER";
+
+//assignement : print the PID of currently executing process in timer interrupt before returning to user mode. This value is in the System Status Table
+R1, [SYSTEM_STATUS_TABLE];
+print R1;
+ireturn;
