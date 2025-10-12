@@ -27,4 +27,8 @@ cd $HOME/myexpos/xfs-interface
 
 cd $HOME/myexpos/xsm
 echo "starting machine"
+<<<<<<< HEAD
 ./xsm --timer 10 --debug
+=======
+./xsm --timer 10 --debug
+>>>>>>> main
