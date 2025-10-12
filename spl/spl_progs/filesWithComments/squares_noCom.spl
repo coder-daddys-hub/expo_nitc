@@ -1,0 +1,12 @@
+//Cette version ne semble pas fonctionner une fois compilee a cause des labels, a debugger
+
+alias counter R0;
+alias square R1;
+counter = 0;
+square = 0;
+while (counter <= 5) do
+	square = counter*counter;
+	breakpoint;
+	counter = counter + 1;
+endwhile;
+

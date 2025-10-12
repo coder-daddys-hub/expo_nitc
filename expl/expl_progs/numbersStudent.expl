@@ -1,0 +1,22 @@
+    type
+    Student {
+        str name;
+        int marks;
+    }
+    endtype
+
+int main() {
+    decl
+        int temp;
+        Student student;
+        int retval;
+    enddecl
+
+    begin
+        retval = initialize();
+        student = alloc();
+        student.marks = 5;
+        temp = exposcall("write", -2, 2);
+        return 0;
+    end
+}

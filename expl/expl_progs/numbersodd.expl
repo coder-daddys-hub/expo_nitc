@@ -1,0 +1,17 @@
+int main()
+{
+decl
+    int temp,num, numtemp;
+enddecl
+begin
+    num=1;
+    while ( num <= 100 ) do
+        numtemp = (num / 2) * 2;
+        if ( num != numtemp ) then
+            temp = exposcall ( "Write" , -2, num );
+         endif;
+        num = num + 1;
+    endwhile;
+    return 0;
+end
+}
