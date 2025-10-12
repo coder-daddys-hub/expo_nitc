@@ -1,11 +1,23 @@
 int main() {
     decl
+<<<<<<< HEAD
         int a, temp;
+=======
+        int a,b;
+>>>>>>> stage14_RoundRobinScheduler
     enddecl
     begin
         while(1 == 1) do
             a = 1;
+<<<<<<< HEAD
         endwhile;
 	  return 0;
     end
 }
+=======
+            b = exposcall("write", -2, "idle");
+        endwhile;
+	  return 0;
+    end
+}
+>>>>>>> stage14_RoundRobinScheduler

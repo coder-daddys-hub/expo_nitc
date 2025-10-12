@@ -1,0 +1,9 @@
+int main() {
+	decl 
+		int temp;
+	enddecl
+	begin 
+		temp = exposcall ("Write", -2, "bye");
+		return 0;
+	end
+}

@@ -1,0 +1,23 @@
+print "halt prog";
+[PROCESS_TABLE + [SYSTEM_STATUS_TABLE + 1] * 16 + 4] = TERMINATED;
+
+alias counter R0;
+counter = 1;
+alias terminated_count R1;
+terminated_count = 0;
+
+while (counter < MAX_PROC_NUM) do
+    if ([PROCESS_TABLE + counter * 16 + 1] != -1 && [PROCESS_TABLE + counter * 16 + 4] == TERMINATED) then
+        terminated_count = terminated_count + 1;
+    endif;
+    counter = counter + 1;
+endwhile;
+
+if (terminated_count == MAX_PROC_NUM - 1) then
+    print("machine stops");
+    halt;
+endif;
+
+print("call scheduler");
+breakpoint;
+call MOD_5;

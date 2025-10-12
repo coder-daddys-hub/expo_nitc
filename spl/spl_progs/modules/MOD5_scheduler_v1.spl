@@ -1,0 +1,80 @@
+print "scheduler";
+alias pid_current_process R0;
+pid_current_process = [SYSTEM_STATUS_TABLE + 1];
+
+multipush(BP);
+
+alias process_table_active_process R1;
+process_table_active_process = [PROCESS_TABLE + (pid_current_process * 16)];
+
+[process_table_active_process + 12] = SP%512;
+[process_table_active_process + 14] = PTLR;
+[process_table_active_process + 15] = PTBR;
+
+alias pid_current_entry R2;
+pid_current_entry = pid_current_process + 1;
+
+alias counter R3;
+counter = 0;
+
+alias newPID R4;
+newPID = 0;
+
+print "pid_current_process";
+print pid_current_process;
+print "process_table_active_process";
+print process_table_active_process;
+print "pid_current_entry";
+print pid_current_entry;
+print "counter";
+print counter;
+print "newPID";
+print newPID;
+
+
+while (counter < MAX_PROC_NUM - 1) do
+    if (pid_current_entry >= MAX_PROC_NUM) then
+        pid_current_entry = 0;
+        print "reset print_current_entry";
+    endif; 
+
+    if ([PROCESS_TABLE + pid_current_entry * 16 + 1] != -1) then
+        if ([PROCESS_TABLE + pid_current_entry * 16 + 4] == CREATED || [PROCESS_TABLE + pid_current_entry * 16 + 4] == READY) then
+            newPID = pid_current_entry;
+            print "newPID updated";
+            print newPID;
+            break;
+        endif;
+    endif;
+    counter = counter + 1;
+    pid_current_entry = pid_current_entry + 1;
+    print "pid current entry";
+    print pid_current_entry;
+endwhile;
+
+print "SP before";
+print SP;
+print "PTBR before";
+print PTBR;
+
+SP = [PROCESS_TABLE + newPID * 16 + 11] * 512 + [PROCESS_TABLE + newPID * 16 + 12];
+PTBR = [PROCESS_TABLE + newPID * 16 + 14];
+PTLR = [PROCESS_TABLE + newPID * 16 + 15];
+[SYSTEM_STATUS_TABLE + 1] = newPID;
+
+print "SP after";
+print SP;
+print "PTBR after";
+print PTBR;
+
+if ([PROCESS_TABLE + newPID * 16 + 4] == CREATED) then
+    SP = [PROCESS_TABLE + newPID * 16 + 13];
+    [PROCESS_TABLE + newPID * 16 + 4] = RUNNING;
+    [PROCESS_TABLE + newPID * 16 + 9] = 0;
+    ireturn;
+endif;
+
+[PROCESS_TABLE + newPID * 16 + 4] = RUNNING;
+multipop(BP);
+breakpoint;
+return;

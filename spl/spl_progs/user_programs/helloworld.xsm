@@ -1,5 +1,4 @@
-MOV R0, "HELLO WORLD"
-MOV R16, R0
+MOV R16, "hello world"
 PORT P1, R16
 OUT
 HALT

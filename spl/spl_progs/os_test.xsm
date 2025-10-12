@@ -1,0 +1,5 @@
+BRKP
+MOV R16, "bonjour"
+PORT P1, R16
+OUT
+HALT
